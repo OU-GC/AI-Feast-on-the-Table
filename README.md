@@ -19,7 +19,7 @@ nutrition analysis written in the voice of a nutritionist.
 - **Macronutrient targets**: splits TDEE into carbs / protein / fat (55% / 15% / 25%)
   and converts to grams.
 - **Random 3-dish pick**: samples up to 3 dishes from the eligible set each request.
-- **LLM nutrition analysis**: GPT-3.5-turbo writes a tailored, nutritionist-style
+- **LLM nutrition analysis**: an OpenAI chat model writes a tailored, nutritionist-style
   explanation tying each dish back to the user's BMI and TDEE.
 - **Input guarding**: validates required fields, numeric formats, and sane ranges
   (height ≤ 250, weight ≤ 300, age ≤ 120) before any computation.
@@ -28,7 +28,7 @@ nutrition analysis written in the voice of a nutritionist.
 
 - **Backend**: Python + Flask
 - **Data**: restaurant menu CSV loaded with `pandas`
-- **External services**: OpenAI (`gpt-3.5-turbo` — nutrition analysis)
+- **External services**: OpenAI (`gpt-4.1-mini` by default — nutrition analysis)
 - **Frontend**: vanilla HTML / CSS / JS served from `public/`
 - **Deployment**: Vercel (`api/index.py` serverless entry, configured in `vercel.json`)
 
@@ -39,6 +39,7 @@ api/index.py                       Flask app, calorie/macro/BMI logic, recommend
 public/
   index.html                       Welcome page
   homepage.html                    Main app page
+  style.css                        Shared styles for both pages
   images/                          Background and login imagery
 data/restaurant_information.csv    Restaurant menus with nutrition facts
 vercel.json                        Vercel routing config (rewrites all paths to api/index)
@@ -54,6 +55,7 @@ Create a `.env` file in the project root (loaded automatically at startup):
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Yes | Generating the personalized nutrition analysis |
+| `OPENAI_MODEL` | No | Override the OpenAI model (defaults to `gpt-4.1-mini`) |
 | `CSV_PATH` | No | Override the menu CSV location (defaults to `data/restaurant_information.csv`) |
 
 The app refuses to start without `OPENAI_API_KEY`.
@@ -95,11 +97,11 @@ Deployed on Vercel — try it at [ai-feast-on-the-table-simple-versio-chi.vercel
 
 `gender` accepts `男性` (male) or `女性` (female); `exercise` is exercise days per
 week (0–7). The response includes the BMI, daily caloric need (TDEE), recommended
-macronutrient grams, 3 recommended dishes, and the GPT-generated analysis.
+macronutrient grams, 3 recommended dishes, and the LLM-generated analysis.
 
 ## Data Source
 
-Menus and prices for 12 restaurants were collected via the QuickClick LINE store
+Menus and prices for 3 restaurants were collected via the QuickClick LINE store
 API. Nutrition facts (calories, protein, fat, carbohydrates) were compiled
 manually and merged into `data/restaurant_information.csv`
 (columns: 商店名稱, 品項, 菜名, 價格, 熱量, 蛋白質(g), 脂肪(g), 碳水化合物(g)).
@@ -111,7 +113,7 @@ manually and merged into `data/restaurant_information.csv`
 3. Body metrics: compute BMI and split TDEE into carb / protein / fat gram targets.
 4. Menu filter: keep dishes whose calories fit the user's BMI band.
 5. Pick: randomly sample up to 3 eligible dishes.
-6. Analysis: send user profile + picks to GPT-3.5-turbo for a nutritionist-style writeup.
+6. Analysis: send user profile + picks to the OpenAI model for a nutritionist-style writeup.
 7. Return BMI, TDEE, macronutrients, the 3 dishes, and the analysis.
 
 ## License

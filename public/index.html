@@ -4,117 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>餐桌上的AI盛宴</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-        }
-
-        .background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('images/login.jpg') no-repeat center center/cover;
-            opacity: 0;
-            animation: fadeIn 2s forwards;
-        }
-
-        .container {
-            position: relative;
-            text-align: center;
-            width: 100%;
-            max-width: 500px;
-            overflow: hidden;
-            background-color: rgba(255, 255, 255, 0.8); /* Optional: Add a slight background to improve text readability */
-            padding: 20px;
-            border-radius: 10px;
-            opacity: 0;
-            animation: showContent 2s forwards 2s; /* Start after background fadeIn */
-        }
-
-        .title, .subtitle, .button-container, .description {
-            margin: 20px 0;
-            opacity: 0;
-            transform: translateY(100%);
-            animation: slideUp 1s forwards;
-        }
-
-        .title {
-            animation-delay: 2.5s; /* After background and container */
-        }
-
-        .subtitle {
-            animation-delay: 3.5s; /* After title */
-        }
-
-        .description {
-            animation-delay: 4.5s; /* After subtitle */
-        }
-
-        .button-container {
-            animation-delay: 5.5s; /* After description */
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .button {
-            width: 100%; /* Match the width style */
-            padding: 10px; /* Match the padding style */
-            background-color: #ff8000; /* Match the background color */
-            color: white;
-            border: none;
-            border-radius: 5px; /* Match the border radius */
-            cursor: pointer;
-            font-size: 16px;
-            position: relative;
-            overflow: hidden;
-            transition: background-color 0.3s;
-        }
-
-        .button:hover {
-            background-color: #45a049; /* Change background color on hover */
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes showContent {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="background"></div>
-    <div class="container">
-        <h1 class="title">餐桌上的AI盛宴</h1>
-        <h1 class="subtitle">亞洲大學AI餐食推薦系統</h1>
-        <h4 class="description">【人生難題不外乎愛情、事業以及今天吃什麼！】</h4>
-        <div class="button-container">
-            <button class="button" onclick="window.location.href='homepage.html'">立即試用</button>
+<body class="welcome">
+    <!-- 頂部導覽列 -->
+    <nav class="topnav" aria-label="主要導覽">
+        <div class="topnav-inner">
+            <a class="topnav-brand" href="index.html">
+                <svg width="22" height="22" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <ellipse cx="40" cy="34" rx="30" ry="5" fill="#d97a3d"/>
+                    <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#d97a3d"/>
+                </svg>
+                餐桌上的AI盛宴
+            </a>
+            <ul class="topnav-links" id="nav-links">
+                <li><a class="topnav-link active" href="index.html"><i class="fa-solid fa-house-chimney"></i><span>回到首頁</span></a></li>
+                <li><a class="topnav-link" href="homepage.html"><i class="fa-solid fa-utensils"></i><span>立即試用</span></a></li>
+            </ul>
+            <button class="topnav-hamburger" onclick="toggleMenu()" aria-label="開啟選單">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 散落的食物塗鴉 -->
+    <div class="food-doodles" aria-hidden="true">
+        <svg class="doodle doodle-tomato" viewBox="0 0 64 64">
+            <circle cx="32" cy="38" r="20" fill="#ee6a4d"/>
+            <ellipse cx="25" cy="32" rx="4.5" ry="2.5" fill="#fff" opacity="0.45" transform="rotate(-25 25 32)"/>
+            <path d="M22 22 L32 18 L42 22 L36 26 L32 22 L28 26 Z" fill="#7eb069"/>
+            <rect x="30" y="13" width="4" height="7" rx="2" fill="#7eb069"/>
+        </svg>
+        <svg class="doodle doodle-egg" viewBox="0 0 64 64">
+            <ellipse cx="32" cy="36" rx="22" ry="26" fill="#fffbef" stroke="#e8d4a8" stroke-width="2"/>
+            <circle cx="32" cy="38" r="10" fill="#ffc94a"/>
+            <circle cx="29" cy="35" r="3" fill="#fff" opacity="0.7"/>
+        </svg>
+        <svg class="doodle doodle-carrot" viewBox="0 0 64 64">
+            <path d="M32 56 L20 24 Q32 20 44 24 Z" fill="#ed8a3c" stroke="#c46524" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M26 32 L34 32 M28 40 L36 40 M30 48 L34 48" stroke="#c46524" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M28 24 L26 12 M32 22 L32 10 M36 24 L38 12" stroke="#7eb069" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle doodle-mushroom" viewBox="0 0 64 64">
+            <path d="M14 32 Q14 14 32 14 Q50 14 50 32 Z" fill="#d97a3d"/>
+            <circle cx="22" cy="26" r="3" fill="#fffbef"/>
+            <circle cx="36" cy="22" r="2.2" fill="#fffbef"/>
+            <circle cx="40" cy="30" r="2.6" fill="#fffbef"/>
+            <path d="M22 32 H42 V46 Q42 52 36 52 H28 Q22 52 22 46 Z" fill="#fffbef" stroke="#e8d4a8" stroke-width="1.8"/>
+            <circle cx="29" cy="42" r="0.8" fill="#2a2622"/>
+            <circle cx="35" cy="42" r="0.8" fill="#2a2622"/>
+            <path d="M30 46 Q32 47.5 34 46" stroke="#2a2622" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle doodle-bread" viewBox="0 0 64 64">
+            <path d="M10 30 Q10 20 20 20 H44 Q54 20 54 30 V46 Q54 50 50 50 H14 Q10 50 10 46 Z" fill="#e6a86b" stroke="#a76d36" stroke-width="2"/>
+            <path d="M16 28 L20 32 M26 26 L30 30 M36 26 L40 30 M46 28 L50 32" stroke="#a76d36" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="doodle doodle-leaf" viewBox="0 0 64 64">
+            <path d="M14 50 Q14 14 50 14 Q50 50 14 50 Z" fill="#9ec087" stroke="#5a7a48" stroke-width="2"/>
+            <path d="M16 48 Q32 32 48 16" stroke="#5a7a48" stroke-width="1.5" fill="none"/>
+        </svg>
+        <svg class="doodle doodle-pepper" viewBox="0 0 64 64">
+            <path d="M22 16 Q26 14 30 16 Q34 14 38 16" stroke="#5a7a48" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M24 22 Q24 18 30 18 Q36 18 36 22 Q44 30 44 42 Q44 54 32 54 Q20 54 20 42 Q20 30 24 22 Z" fill="#e34d3d"/>
+            <ellipse cx="28" cy="30" rx="3" ry="6" fill="#fff" opacity="0.3"/>
+        </svg>
+        <svg class="doodle doodle-onion" viewBox="0 0 64 64">
+            <path d="M32 12 Q34 18 36 18 Q38 12 40 14 Q38 18 38 22 Q50 28 50 42 Q50 54 32 54 Q14 54 14 42 Q14 28 26 22 Q26 18 24 14 Q26 12 28 18 Q30 18 32 12 Z" fill="#c896d6"/>
+            <path d="M22 30 Q22 42 28 50 M42 30 Q42 42 36 50" stroke="#a070b8" stroke-width="1.2" fill="none"/>
+        </svg>
+    </div>
+
+    <div class="app-container">
+        <div class="welcome-card">
+            <header class="hero">
+                <div class="hero-icon reveal reveal-1">
+                    <svg class="hero-bowl" viewBox="0 0 80 80" aria-hidden="true">
+                        <path class="steam" d="M30 18 Q30 10 36 14 Q42 18 38 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                        <path class="steam steam-2" d="M44 20 Q44 10 50 16 Q56 22 52 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                        <line x1="54" y1="12" x2="68" y2="32" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="60" y1="10" x2="72" y2="31" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
+                        <ellipse cx="40" cy="34" rx="30" ry="5" fill="#2a2622"/>
+                        <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#fffbef" stroke="#2a2622" stroke-width="2.5"/>
+                        <rect x="30" y="63" width="20" height="6" rx="3" fill="#2a2622"/>
+                        <circle cx="32" cy="46" r="1.5" fill="#2a2622"/>
+                        <circle cx="48" cy="46" r="1.5" fill="#2a2622"/>
+                        <path d="M34 52 Q40 56 46 52" stroke="#2a2622" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                        <circle cx="26" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
+                        <circle cx="54" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
+                    </svg>
+                </div>
+                <h1 class="reveal reveal-2">餐桌上的AI盛宴</h1>
+                <p class="subtitle reveal reveal-3">AI餐食推薦系統</p>
+                <p class="tagline reveal reveal-4">【人生難題不外乎愛情、事業以及今天吃什麼！】</p>
+            </header>
+            <div class="reveal reveal-5">
+                <button class="btn action-btn" onclick="window.location.href='homepage.html'">
+                    <span>立即試用</span>
+                    <span class="sparkle">✦</span>
+                </button>
+            </div>
         </div>
     </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-links').classList.toggle('open');
+        }
+    </script>
 </body>
 </html>

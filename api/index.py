@@ -1,20 +1,22 @@
 from flask import Flask, request, jsonify
 from dotenv import load_dotenv
 from flask_cors import CORS
-import openai
+from openai import OpenAI
 import os
 import pandas as pd
 import logging
-import random
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 load_dotenv()
-openai.api_key = os.getenv("OPENAI_API_KEY")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 
-if openai.api_key is None:
+if OPENAI_API_KEY is None:
     raise ValueError("Please set the OPENAI_API_KEY environment variable")
+
+client = OpenAI(api_key=OPENAI_API_KEY)
 
 # 餐廳菜單與營養成分資料
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -83,39 +85,27 @@ def calculate_bmi(weight, height):
 
 def generate_food_recommendations(daily_caloric_need, macronutrients, gender, age, height, weight, df, bmi):
     # 依 BMI 區間篩選熱量合適的餐點
-    recommendations = []
-    for index, row in df.iterrows():
-        if bmi < 18.5:
-            if row['熱量'] >= daily_caloric_need / 4:
-                recommendations.append({'store': row['商店名稱'],
-                                        'name': row['菜名'],
-                                        'calories': row['熱量'],
-                                        'protein': row['蛋白質(g)'],
-                                        'fat': row['脂肪(g)'],
-                                        'carbs': row['碳水化合物(g)']
-                                        })
-        elif 18.5 <= bmi < 24:
-            recommendations.append({'store': row['商店名稱'],
-                                    'name': row['菜名'],
-                                    'calories': row['熱量'],
-                                    'protein': row['蛋白質(g)'],
-                                    'fat': row['脂肪(g)'],
-                                    'carbs': row['碳水化合物(g)']
-                                    })
-        elif bmi >= 24:
-            if row['熱量'] <= daily_caloric_need / 4:
-                recommendations.append({'store': row['商店名稱'],
-                                        'name': row['菜名'],
-                                        'calories': row['熱量'],
-                                        'protein': row['蛋白質(g)'],
-                                        'fat': row['脂肪(g)'],
-                                        'carbs': row['碳水化合物(g)']
-                                        })
+    meal_calories = daily_caloric_need / 4
+    if bmi < 18.5:
+        eligible = df[df['熱量'] >= meal_calories]
+        # 每餐所需熱量高於菜單上限時,改推熱量最高的餐點
+        if eligible.empty:
+            eligible = df.nlargest(3, '熱量')
+    elif bmi < 24:
+        eligible = df
+    else:
+        eligible = df[df['熱量'] <= meal_calories]
 
-    if not recommendations:
+    if eligible.empty:
         return {'error': '找不到符合條件的餐點,請確認菜單資料'}
 
-    selected_recommendations = random.sample(recommendations, min(3, len(recommendations)))
+    selected_recommendations = (
+        eligible.sample(n=min(3, len(eligible)))
+        .rename(columns={'商店名稱': 'store', '菜名': 'name', '熱量': 'calories',
+                         '蛋白質(g)': 'protein', '脂肪(g)': 'fat', '碳水化合物(g)': 'carbs'})
+        [['store', 'name', 'calories', 'protein', 'fat', 'carbs']]
+        .to_dict('records')
+    )
 
     prompt = f"根據推薦的食物生成詳細的分析，描述這些食物的營養價值和特徵，並結合用戶的年齡、性別、身高、體重、BMI、每日總消耗熱量（TDEE）、每日建議營養需求進行回應，請特別加強BMI、每日總消耗熱量（TDEE）、每日建議營養需求的回應：\n"
     prompt += f"用戶資料：性別: {gender}, 年齡: {age}, 身高: {height} cm, 體重: {weight} kg, BMI: {bmi:.1f}, 每日總消耗熱量（TDEE）: {daily_caloric_need}, 每日建議營養需求: {macronutrients}\n\n"
@@ -138,24 +128,18 @@ def generate_food_recommendations(daily_caloric_need, macronutrients, gender, ag
     )
 
     try:
-        response = openai.ChatCompletion.create(
-            model="gpt-3.5-turbo",
+        response = client.chat.completions.create(
+            model=OPENAI_MODEL,
             messages=[
                 {"role": "system", "content": "你是一位營養學專家和美食評論家和營養師，擅長解釋食物的營養價值及推廣正確的營養觀念給大家。"},
                 {"role": "user", "content": prompt}
             ],
             max_tokens=1000
         )
-        summary = response['choices'][0]['message']['content']
-        descriptions = summary.split('\n\n')
+        summary = response.choices[0].message.content
     except Exception as e:
+        logger.exception("OpenAI request failed")
         return {'error': f"Error generating OpenAI response: {e}"}
-
-    for i in range(len(selected_recommendations)):
-        if i < len(descriptions):
-            selected_recommendations[i]['description'] = descriptions[i]
-        else:
-            selected_recommendations[i]['description'] = "沒有可用的詳細描述。"
 
     return {
         'daily_caloric_need': daily_caloric_need,
@@ -198,6 +182,8 @@ def api_recommend_food():
     macronutrients = calculate_macronutrients(daily_caloric_need)
     recommendation = generate_food_recommendations(daily_caloric_need, macronutrients, gender, age, height, weight, df, bmi)
 
+    if 'error' in recommendation:
+        return jsonify(recommendation), 500
     return jsonify(recommendation)
 
 
