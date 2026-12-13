@@ -10,27 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="welcome">
-    <!-- 頂部導覽列 -->
-    <nav class="topnav" aria-label="主要導覽">
-        <div class="topnav-inner">
-            <a class="topnav-brand" href="index.html">
-                <svg width="22" height="22" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                    <ellipse cx="40" cy="34" rx="30" ry="5" fill="#d97a3d"/>
-                    <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#d97a3d"/>
-                </svg>
-                餐桌上的AI盛宴
-            </a>
-            <ul class="topnav-links" id="nav-links">
-                <li><a class="topnav-link active" href="index.html"><i class="fa-solid fa-house-chimney"></i><span>回到首頁</span></a></li>
-                <li><a class="topnav-link" href="homepage.html"><i class="fa-solid fa-utensils"></i><span>立即試用</span></a></li>
-            </ul>
-            <button class="topnav-hamburger" onclick="toggleMenu()" aria-label="開啟選單">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
+<body>
     <!-- 散落的食物塗鴉 -->
     <div class="food-doodles" aria-hidden="true">
         <svg class="doodle doodle-tomato" viewBox="0 0 64 64">
@@ -79,40 +59,272 @@
     </div>
 
     <div class="app-container">
-        <div class="welcome-card">
-            <header class="hero">
-                <div class="hero-icon reveal reveal-1">
-                    <svg class="hero-bowl" viewBox="0 0 80 80" aria-hidden="true">
-                        <path class="steam" d="M30 18 Q30 10 36 14 Q42 18 38 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                        <path class="steam steam-2" d="M44 20 Q44 10 50 16 Q56 22 52 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                        <line x1="54" y1="12" x2="68" y2="32" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="60" y1="10" x2="72" y2="31" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
-                        <ellipse cx="40" cy="34" rx="30" ry="5" fill="#2a2622"/>
-                        <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#fffbef" stroke="#2a2622" stroke-width="2.5"/>
-                        <rect x="30" y="63" width="20" height="6" rx="3" fill="#2a2622"/>
-                        <circle cx="32" cy="46" r="1.5" fill="#2a2622"/>
-                        <circle cx="48" cy="46" r="1.5" fill="#2a2622"/>
-                        <path d="M34 52 Q40 56 46 52" stroke="#2a2622" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                        <circle cx="26" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
-                        <circle cx="54" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
+        <header class="hero">
+            <div class="hero-icon">
+                <svg class="hero-bowl" viewBox="0 0 80 80" aria-hidden="true">
+                    <path class="steam" d="M30 18 Q30 10 36 14 Q42 18 38 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                    <path class="steam steam-2" d="M44 20 Q44 10 50 16 Q56 22 52 6" stroke="#d97a3d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                    <line x1="54" y1="12" x2="68" y2="32" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="60" y1="10" x2="72" y2="31" stroke="#d97a3d" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="40" cy="34" rx="30" ry="5" fill="#2a2622"/>
+                    <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#fffbef" stroke="#2a2622" stroke-width="2.5"/>
+                    <rect x="30" y="63" width="20" height="6" rx="3" fill="#2a2622"/>
+                    <circle cx="32" cy="46" r="1.5" fill="#2a2622"/>
+                    <circle cx="48" cy="46" r="1.5" fill="#2a2622"/>
+                    <path d="M34 52 Q40 56 46 52" stroke="#2a2622" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                    <circle cx="26" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
+                    <circle cx="54" cy="50" r="2" fill="#f4b8a0" opacity="0.6"/>
+                </svg>
+            </div>
+            <h1>餐桌上的AI盛宴</h1>
+            <p class="subtitle">AI餐食推薦系統</p>
+            <p class="tagline">【人生難題不外乎愛情、事業以及今天吃什麼！】</p>
+        </header>
+
+        <main>
+            <section class="panel">
+                <h2>
+                    <span class="step-badge">01</span>
+                    基本資料
+                    <svg class="head-icon" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="18" r="10" fill="#ee6a4d"/>
+                        <path d="M11 12 L16 10 L21 12 L18 14 L16 12 L14 14 Z" fill="#7eb069"/>
                     </svg>
+                </h2>
+
+                <div class="field">
+                    <span class="field-label">性別</span>
+                    <div class="choice-group gender">
+                        <label class="choice">
+                            <input type="radio" name="gender" value="男性" checked>
+                            <span class="choice-content"><i class="fa-solid fa-mars"></i>男</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="gender" value="女性">
+                            <span class="choice-content"><i class="fa-solid fa-venus"></i>女</span>
+                        </label>
+                    </div>
                 </div>
-                <h1 class="reveal reveal-2">餐桌上的AI盛宴</h1>
-                <p class="subtitle reveal reveal-3">AI餐食推薦系統</p>
-                <p class="tagline reveal reveal-4">【人生難題不外乎愛情、事業以及今天吃什麼！】</p>
-            </header>
-            <div class="reveal reveal-5">
-                <button class="btn action-btn" onclick="window.location.href='homepage.html'">
-                    <span>立即試用</span>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label class="field-label" for="age">年齡</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-cake-candles input-icon"></i>
+                            <input type="number" id="age" inputmode="numeric">
+                            <span class="input-unit">歲</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="height">身高</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-ruler-vertical input-icon"></i>
+                            <input type="number" id="height" inputmode="decimal">
+                            <span class="input-unit">cm</span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="weight">體重</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-weight-scale input-icon"></i>
+                            <input type="number" id="weight" inputmode="decimal">
+                            <span class="input-unit">kg</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>
+                    <span class="step-badge">02</span>
+                    運動習慣
+                    <svg class="head-icon" viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M7 14 Q7 6 16 6 Q25 6 25 14 Z" fill="#d97a3d"/>
+                        <circle cx="11" cy="12" r="1.4" fill="#fffbef"/>
+                        <circle cx="18" cy="10" r="1.1" fill="#fffbef"/>
+                        <circle cx="20" cy="14" r="1.3" fill="#fffbef"/>
+                        <path d="M11 14 H21 V22 Q21 26 17 26 H15 Q11 26 11 22 Z" fill="#fffbef" stroke="#e8d4a8" stroke-width="1"/>
+                    </svg>
+                </h2>
+
+                <div class="field">
+                    <span class="field-label">每週運動天數</span>
+                    <div class="choice-group days">
+                        <label class="choice"><input type="radio" name="exercise-days" value="0" checked><span class="choice-content">0</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="1"><span class="choice-content">1</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="2"><span class="choice-content">2</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="3"><span class="choice-content">3</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="4"><span class="choice-content">4</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="5"><span class="choice-content">5</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="6"><span class="choice-content">6</span></label>
+                        <label class="choice"><input type="radio" name="exercise-days" value="7"><span class="choice-content">7</span></label>
+                    </div>
+                </div>
+
+                <button id="analyze-btn" class="btn action-btn" onclick="fetchApiData()">
+                    <svg class="btn-bowl" viewBox="0 0 32 32" aria-hidden="true">
+                        <path class="btn-steam" d="M12 7 Q12 3 15 5 Q18 7 16 1" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path class="btn-steam" d="M18 8 Q18 3 21 5 Q24 8 22 2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="16" cy="14" rx="12" ry="1.8" fill="currentColor"/>
+                        <path d="M4 14 H28 Q28 25 16 27 Q4 25 4 14 Z" fill="currentColor"/>
+                    </svg>
+                    <span>AI分析</span>
                     <span class="sparkle">✦</span>
                 </button>
+            </section>
+
+            <div class="loading hidden" id="loading">
+                <span class="spinner">✦</span>
+                <span class="loading-text"></span>
             </div>
-        </div>
+
+            <section class="results-section hidden" id="results">
+                <div id="apiOutput"></div>
+            </section>
+        </main>
     </div>
 
     <script>
-        function toggleMenu() {
-            document.getElementById('nav-links').classList.toggle('open');
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        function statTile(icon, label, value, unit) {
+            return `
+                <div class="stat-tile">
+                    <div class="stat-label"><i class="fa-solid ${icon}"></i>${label}</div>
+                    <div class="stat-value">${value}${unit ? `<span class="stat-unit">${unit}</span>` : ''}</div>
+                </div>`;
+        }
+
+        function renderResult(result) {
+            let recommendationsHtml = '';
+            result.recommendations.forEach(rec => {
+                recommendationsHtml += `
+                    <article class="dish-card">
+                        <div class="dish-top"><i class="fa-solid fa-store"></i>${escapeHtml(rec.store)}</div>
+                        <div class="dish-body">
+                            <h3 class="dish-name">${escapeHtml(rec.name)}</h3>
+                            <ul class="dish-meta">
+                                <li><i class="fa-solid fa-fire"></i>熱量<span class="num">${rec.calories} 卡</span></li>
+                                <li><i class="fa-solid fa-drumstick-bite"></i>蛋白質<span class="num">${rec.protein} g</span></li>
+                                <li><i class="fa-solid fa-droplet"></i>脂肪<span class="num">${rec.fat} g</span></li>
+                                <li><i class="fa-solid fa-wheat-awn"></i>碳水化合物<span class="num">${rec.carbs} g</span></li>
+                            </ul>
+                        </div>
+                    </article>`;
+            });
+
+            return `
+                <section class="panel">
+                    <h2><span class="step-badge">03</span>您的身體</h2>
+                    <div class="stat-grid">
+                        ${statTile('fa-heart-pulse', 'BMI', result.bmi.toFixed(2), '')}
+                        ${statTile('fa-fire-flame-curved', '每日總消耗熱量（TDEE）', result.daily_caloric_need.toFixed(2), 'kcal')}
+                    </div>
+                </section>
+                <section class="panel">
+                    <h2><span class="step-badge">04</span>每日建議營養需求</h2>
+                    <div class="stat-grid">
+                        ${statTile('fa-wheat-awn', '碳水化合物量', result.macronutrients.carbohydrates.toFixed(2), 'g')}
+                        ${statTile('fa-drumstick-bite', '蛋白質量', result.macronutrients.protein.toFixed(2), 'g')}
+                        ${statTile('fa-droplet', '脂肪量', result.macronutrients.fat.toFixed(2), 'g')}
+                    </div>
+                </section>
+                <section class="panel">
+                    <h2><span class="step-badge">05</span>推薦食物</h2>
+                    <div class="dish-grid">${recommendationsHtml}</div>
+                </section>
+                <section class="panel">
+                    <h2><span class="step-badge">06</span>總結</h2>
+                    <div class="summary-bubble">
+                        <div class="summary-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 80 80" width="52" height="52">
+                                <ellipse cx="40" cy="34" rx="30" ry="5" fill="#2a2622"/>
+                                <path d="M10 34 H70 Q70 60 40 64 Q10 60 10 34 Z" fill="#fffbef" stroke="#2a2622" stroke-width="2.5"/>
+                                <circle cx="32" cy="46" r="1.8" fill="#2a2622"/>
+                                <circle cx="48" cy="46" r="1.8" fill="#2a2622"/>
+                                <path d="M34 52 Q40 56 46 52" stroke="#2a2622" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <circle cx="26" cy="50" r="2.2" fill="#f4b8a0" opacity="0.6"/>
+                                <circle cx="54" cy="50" r="2.2" fill="#f4b8a0" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <p class="summary-text">${escapeHtml(result.summary)}</p>
+                    </div>
+                </section>`;
+        }
+
+        function messagePanel(text) {
+            return `<div class="panel error-msg"><p>${escapeHtml(text)}</p></div>`;
+        }
+
+        async function fetchApiData() {
+            var gender = document.querySelector('input[name="gender"]:checked').value;
+            var age = document.getElementById('age').value;
+            var height = document.getElementById('height').value;
+            var weight = document.getElementById('weight').value;
+            var exerciseDays = document.querySelector('input[name="exercise-days"]:checked').value;
+            var results = document.getElementById('results');
+            var apiOutput = document.getElementById('apiOutput');
+            var loading = document.getElementById('loading');
+            var button = document.getElementById('analyze-btn');
+            // 清空之前的輸出
+            apiOutput.innerHTML = '';
+            results.classList.add('hidden');
+
+            // 檢查輸入值
+            if (!age || isNaN(age) || age <= 0 || age > 120) {
+                alert('請輸入有效的年齡');
+                return;
+            }
+            if (!height || isNaN(height) || height <= 0 || height > 250) {
+                alert('請輸入有效的身高');
+                return;
+            }
+            if (!weight || isNaN(weight) || weight <= 0 || weight > 300) {
+                alert('請輸入有效的體重');
+                return;
+            }
+
+            var data = {
+                gender: gender,
+                age: age,
+                height: height,
+                weight: weight,
+                exercise: exerciseDays
+            };
+
+            loading.classList.remove('hidden');
+            button.disabled = true;
+
+            try {
+                let response = await fetch('/api/recommend_food', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                let result = await response.json();
+                if (response.ok && !result.error) {
+                    if (Array.isArray(result.recommendations)) {
+                        apiOutput.innerHTML = renderResult(result);
+                    } else {
+                        apiOutput.innerHTML = messagePanel('No recommendations available.');
+                    }
+                } else {
+                    apiOutput.innerHTML = messagePanel(`Error: ${result.error}`);
+                }
+            } catch (error) {
+                apiOutput.innerHTML = messagePanel(`Error: ${error.message}`);
+            }
+
+            loading.classList.add('hidden');
+            button.disabled = false;
+            results.classList.remove('hidden');
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     </script>
 </body>

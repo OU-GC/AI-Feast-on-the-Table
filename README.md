@@ -37,9 +37,8 @@ nutrition analysis written in the voice of a nutritionist.
 ```
 api/index.py                       Flask app, calorie/macro/BMI logic, recommendation route
 public/
-  index.html                       Welcome page
-  homepage.html                    Main app page
-  style.css                        Shared styles for both pages
+  index.html                       Single-page app (form + results)
+  style.css                        Page styles
   images/                          Background and login imagery
 data/restaurant_information.csv    Restaurant menus with nutrition facts
 vercel.json                        Vercel routing config (rewrites all paths to api/index)
@@ -80,7 +79,7 @@ Deployed on Vercel — try it at [ai-feast-on-the-table-simple-versio-chi.vercel
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/` | Frontend welcome page |
+| GET | `/` | Frontend page |
 | POST | `/api/recommend_food` | Main flow: profile → BMI/TDEE → ranked dishes + analysis |
 
 `POST /api/recommend_food` request example:
